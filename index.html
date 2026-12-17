@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasifikasi dan Kesiapan Lahan Kab. Tanah Laut | Portal Power BI</title>
+  <meta name="description" content="Portal web interaktif Dashboard Power BI Klasifikasi, Kesiapan Lahan, dan Indikasi Pohon Kabupaten Tanah Laut, Kalimantan Selatan.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Klasifikasi dan Kesiapan Lahan Kab. Tanah Laut | Portal Power BI">
+  <meta property="og:description" content="Akses langsung laporan interaktif Power BI Kabupaten Tanah Laut (912,43 ha, 13 lokasi Poktan/Gapoktan di 3 kecamatan).">
+  <meta property="og:url" content="https://ivanzl887.github.io/tanah-laut-klasifikasi-lahan/">
+  <meta name="theme-color" content="#FADF09">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#dashboard-stage">Lewati ke dashboard Power BI</a>
+
+  <header class="portal-header" id="portal-header">
+    <div class="brand-block">
+      <span class="window-motif" aria-hidden="true">
+        <span class="motif-dot motif-dot--coral"></span>
+        <span class="motif-dot motif-dot--teal"></span>
+        <span class="motif-dot motif-dot--yellow"></span>
+      </span>
+      <div class="brand-copy">
+        <h1 class="brand-title">TANAH LAUT // KLASIFIKASI LAHAN</h1>
+        <p class="brand-subtitle">Kesiapan Lahan &amp; Indikasi Pohon, Kab. Tanah Laut</p>
+      </div>
+    </div>
+
+    <nav class="portal-nav" aria-label="Kontrol dashboard">
+      <div class="nav-desktop-group">
+        <button type="button" class="btn btn-surface" id="btn-fullscreen" aria-pressed="false">Layar Penuh</button>
+        <button type="button" class="btn btn-surface" id="btn-reload">Muat Ulang</button>
+        <button type="button" class="btn btn-surface" id="btn-copy">Salin Link</button>
+        <button type="button" class="btn btn-teal" id="btn-info" aria-haspopup="dialog" aria-expanded="false" aria-controls="info-dialog">Info Laporan</button>
+        <a
+          class="btn btn-accent"
+          id="link-powerbi-top"
+          href="https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Buka Power BI</a>
+      </div>
+
+      <div class="nav-mobile-group">
+        <button
+          type="button"
+          class="btn btn-surface"
+          id="btn-menu"
+          aria-expanded="false"
+          aria-controls="mobile-sheet"
+        >Menu</button>
+        <a
+          class="btn btn-accent"
+          id="link-powerbi-mobile"
+          href="https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Power BI</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" hidden></div>
+  <section
+    class="mobile-sheet"
+    id="mobile-sheet"
+    aria-label="Menu kontrol dashboard"
+    hidden
+  >
+    <div class="mobile-sheet-head">
+      <h2 class="sheet-title">Kontrol Portal</h2>
+      <button type="button" class="btn btn-surface btn-close" id="btn-menu-close" aria-label="Tutup menu">Tutup</button>
+    </div>
+    <div class="mobile-sheet-actions">
+      <button type="button" class="btn btn-surface btn-block" id="btn-fullscreen-mobile" aria-pressed="false">Mode Fokus Layar Penuh</button>
+      <button type="button" class="btn btn-surface btn-block" id="btn-reload-mobile">Muat Ulang Laporan</button>
+      <button type="button" class="btn btn-surface btn-block" id="btn-copy-mobile">Salin Link Portal</button>
+      <button type="button" class="btn btn-teal btn-block" id="btn-info-mobile" aria-haspopup="dialog" aria-controls="info-dialog">Info Laporan</button>
+    </div>
+  </section>
+
+  <div class="orientation-bar" id="orientation-bar" hidden>
+    <p class="orientation-text">Laporan dirancang pada rasio 16:9. Putar ponsel ke posisi mendatar atau buka langsung di Power BI untuk tampilan lebih lega.</p>
+    <button type="button" class="btn btn-surface btn-compact" id="btn-dismiss-tip" aria-label="Tutup catatan layar">Mengerti</button>
+  </div>
+
+  <main class="portal-main" id="dashboard-stage" tabindex="-1" aria-busy="true">
+    <div class="focus-exit-wrap" id="focus-exit-wrap" hidden>
+      <button type="button" class="btn btn-accent" id="btn-exit-focus">Keluar Layar Penuh</button>
+    </div>
+
+    <div class="embed-frame" id="embed-frame">
+      <div class="embed-state" id="state-loading" role="status" aria-live="polite">
+        <div class="state-card">
+          <div class="state-card-head state-card-head--teal">
+            <h2 class="state-title">MEMUAT LAPORAN POWER BI</h2>
+          </div>
+          <div class="state-card-body">
+            <p class="state-message">Sedang mengambil laporan interaktif Klasifikasi dan Kesiapan Lahan Kabupaten Tanah Laut dari layanan Microsoft Power BI.</p>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="state-actions">
+              <a
+                class="btn btn-accent"
+                id="link-loading-direct"
+                href="https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Buka Langsung di Power BI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="embed-state" id="state-error" role="alert" hidden>
+        <div class="state-card">
+          <div class="state-card-head state-card-head--coral">
+            <h2 class="state-title">LAPORAN BELUM DAPAT DIMUAT</h2>
+          </div>
+          <div class="state-card-body">
+            <p class="state-message" id="error-message">Koneksi ke server Microsoft Power BI terhenti atau memakan waktu terlalu lama. Periksa jaringan internet Anda lalu coba muat ulang, atau buka tautan sumber secara langsung.</p>
+            <div class="state-actions">
+              <button type="button" class="btn btn-surface" id="btn-retry">Coba Muat Ulang</button>
+              <a
+                class="btn btn-accent"
+                id="link-error-direct"
+                href="https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Buka Langsung di Power BI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="embed-state" id="state-empty" role="status" hidden>
+        <div class="state-card">
+          <div class="state-card-head state-card-head--yellow">
+            <h2 class="state-title">TAUTAN POWER BI BELUM TERSEDIA</h2>
+          </div>
+          <div class="state-card-body">
+            <p class="state-message">Konfigurasi tautan Publish to Web pada portal ini kosong atau tidak valid. Atur alamat URL laporan di berkas app.js pada repository GitHub untuk menampilkan dashboard.</p>
+            <div class="state-actions">
+              <a
+                class="btn btn-surface"
+                href="https://github.com/Ivanzl887/tanah-laut-klasifikasi-lahan"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Buka Repository GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <iframe
+        id="powerbi-frame"
+        class="powerbi-iframe"
+        title="Dashboard Power BI Klasifikasi dan Kesiapan Lahan Kabupaten Tanah Laut"
+        width="1280"
+        height="720"
+        src="https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D"
+        frameborder="0"
+        allowfullscreen="true"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+      <script>
+        (function () {
+          var f = document.getElementById("powerbi-frame");
+          window.__pbiEarlyEvent = null;
+          f.addEventListener("load", function () { window.__pbiEarlyEvent = "load"; }, { once: true });
+          f.addEventListener("error", function () { window.__pbiEarlyEvent = "error"; }, { once: true });
+        })();
+      </script>
+    </div>
+  </main>
+
+  <footer class="portal-footer" id="portal-footer">
+    <p class="footer-meta">Sumber: Power BI Publish to Web | Kab. Tanah Laut (912,43 ha, 13 lokasi Poktan/Gapoktan)</p>
+    <div class="footer-links">
+      <a
+        class="footer-link"
+        href="https://github.com/Ivanzl887/tanah-laut-klasifikasi-lahan"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Repository GitHub</a>
+    </div>
+  </footer>
+
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-dialog-title">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="info-dialog-title">INFO LAPORAN // KAB. TANAH LAUT</h2>
+      <button type="button" class="btn btn-surface btn-close" id="btn-dialog-close" aria-label="Tutup jendela info">Tutup</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead">Portal ini menanamkan laporan Power BI pemantauan klasifikasi tutupan lahan, kesiapan land clearing, dan indikasi pohon hasil olahan UAV di Kabupaten Tanah Laut, Kalimantan Selatan.</p>
+
+      <div class="info-grid">
+        <div class="info-block">
+          <h3 class="info-heading">Cakupan Data</h3>
+          <ul class="info-list">
+            <li>Total luas tutupan lahan: 912,43 ha (15.972 poligon)</li>
+            <li>Wilayah: 3 kecamatan (Bumi Makmur, Bati Bati, Takisung)</li>
+            <li>Unit pemantauan: 13 lokasi Poktan/Gapoktan</li>
+            <li>Estimasi indikasi pohon: 9.762 batang dari 8.490 poligon</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3 class="info-heading">Halaman Laporan</h3>
+          <ul class="info-list">
+            <li>P1 RINGKAS: ringkasan eksekutif dan prioritas land clearing</li>
+            <li>P2 PETA: peta poligon tutupan dan sebaran pohon WGS84</li>
+            <li>P3 POHON &amp; QA: distribusi tinggi tajuk dan pemeriksaan anomali</li>
+            <li>P4 TABEL: rincian objek dan ekspor tabel data</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="url-box">
+        <span class="url-label">Tautan sumber Power BI</span>
+        <code class="url-code" id="source-url-text">https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D</code>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-surface" id="btn-copy-source">Salin Tautan Power BI</button>
+        <a
+          class="btn btn-accent"
+          id="link-dialog-powerbi"
+          href="https://app.powerbi.com/view?r=eyJrIjoiNDE3YTYzZjgtMTFmZC00MTEyLWJkMTEtZTRkODk4MzU1ZDNjIiwidCI6IjA2NWRlODU2LTE3NzAtNGZiZS05N2U0LTdjZTA1MTMxYThhNSIsImMiOjEwfQ%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Buka di Tab Baru</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="live-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
